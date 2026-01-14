@@ -33,21 +33,81 @@ export function getDate() {
   return `${day}-${month}-${year}`;
 }
 
+// Flatten específico para a sua estrutura
+function flattenCompanyRow(row: any) {
+  return {
+    cnpj: row.cnpj,
+    cnpjBasico: row.cnpjBasico,
+    matrizFilial: row.matrizFilial,
+    nomeFantasia: row.nomeFantasia,
+    situacaoCadastral: row.situacaoCadastral,
+    dataSituacao: row.dataSituacao,
+    motivoSituacao: row.motivoSituacao,
+    nomeCidadeExterior: row.nomeCidadeExterior,
+    paisCode: row.paisCode,
+    dataInicioAtividade: row.dataInicioAtividade,
+    cnaePrincipal: row.cnaePrincipal,
+    cnaeSecundaria: row.cnaeSecundaria,
+    tipoLogradouro: row.tipoLogradouro,
+    enderecoLogradouro: row.enderecoLogradouro,
+    numero: row.numero,
+    complemento: row.complemento,
+    bairro: row.bairro,
+    cep: row.cep,
+    uf: row.uf,
+    municipioCode: row.municipioCode,
+    ddd1: row.ddd1,
+    telefone1: row.telefone1,
+    ddd2: row.ddd2,
+    telefone2: row.telefone2,
+    dddFax: row.dddFax,
+    telefoneFax: row.telefoneFax,
+    email: row.email,
+    situacaoEspecial: row.situacaoEspecial,
+    dataSituacaoEspecial: row.dataSituacaoEspecial,
+    empresa_cnpjBasico: row.empresa?.cnpjBasico ?? '',
+    empresa_razaoSocial: row.empresa?.razaoSocial ?? '',
+    empresa_naturezaJuridica: row.empresa?.naturezaJuridica ?? '',
+    empresa_qualificacaoResp: row.empresa?.qualificacaoResp ?? '',
+    empresa_capitalSocial: row.empresa?.capitalSocial ?? '',
+    empresa_porte: row.empresa?.porte ?? '',
+    empresa_enteFederativo: row.empresa?.enteFederativo ?? '',
+    municipio_codigo: row.municipio?.codigo ?? '',
+    municipio_descricao: row.municipio?.descricao ?? '',
+    geo_cep: row.geo?.cep ?? '',
+    geo_latitude: row.geo?.latitude ?? '',
+    geo_longitude: row.geo?.longitude ?? '',
+    geo_fonte: row.geo?.fonte ?? '',
+    geo_precisao: row.geo?.precisao ?? '',
+    geo_updatedAt: row.geo?.updatedAt ?? '',
+  };
+}
+
 export async function exportToCSV(data: any, fileName = `tabela.csv`) {
-  if (!data && data.search) return;
+  if (!data?.search) return;
   try {
     const response = await SearchCompany({
       data: data.search,
       pageSize: 200000,
     });
+
     const rows = response?.data;
     if (!rows || rows.length === 0) return;
 
-    const headers = Object.keys(rows[0]);
+    const flattenedRows = rows.map(flattenCompanyRow);
+
+    // Pegando todas as colunas na ordem exata
+    const headers = Object.keys(flattenedRows[0]);
+
     const csvRows = [];
     csvRows.push(headers.join(','));
-    for (const row of rows) {
-      const values = headers.map((h) => `"${row[h] ?? ''}"`);
+
+    for (const row of flattenedRows) {
+      const values = headers.map((h) => {
+        const val = row[h];
+        if (val === null || val === undefined) return '""';
+        return `"${String(val).replace(/"/g, '""')}"`; // escape aspas
+      });
       csvRows.push(values.join(','));
     }
 
