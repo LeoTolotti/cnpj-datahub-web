@@ -1,69 +1,66 @@
-# React + TypeScript + Vite
+# 🏢 CNPJ DataHub
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Web dashboard to search and analyse Brazilian company data (**CNPJ**, the national business registry). Users filter companies by state, city and business activity (CNAE), open company details, and upload lists of CNPJs for batch analysis with charts.
 
-Currently, two official plugins are available:
+![React](https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=flat-square&logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS_4-0F172A?style=flat-square&logo=tailwindcss&logoColor=38BDF8)
+![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-000000?style=flat-square&logo=shadcnui&logoColor=white)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+> This repository contains the **front-end**. The API it talks to lives in a separate private repository.
 
-## Expanding the ESLint configuration
+## ✨ Features
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- 🔐 Authentication: login, registration and password recovery, with protected routes
+- 🔎 Company search filtered by **state**, **city** and **CNAE**, in a sortable, paginated table
+- 🗂️ Company detail dialog with registration status badge
+- 📤 **Batch analysis**: upload a CSV of CNPJs and follow the processing job
+- 📊 Charts for the analysed set: companies by neighbourhood, share capital, company age and totals
+- 🌗 Light/dark theme, responsive sidebar layout
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## 🛠 Tech stack
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+| Area | Libraries |
+|---|---|
+| Framework | React 19, Vite, React Router 7 |
+| Language | TypeScript |
+| UI | Tailwind CSS 4, shadcn/ui (Radix UI), Lucide and Tabler icons |
+| Data | TanStack Table, Recharts, Axios (JWT interceptor) |
+| Validation | Zod |
+| UX | Sonner toasts, dnd-kit, next-themes |
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+## 🧱 Project structure
+
+```
+src/
+├─ app/            # Pages: dashboard, login, register, forgot, configuration, routes
+├─ components/     # Feature components (Dashboard, Analysis, Activity…) and ui/ (shadcn)
+├─ context/        # Auth provider
+├─ services/       # Axios instance and API calls
+├─ hooks/  lib/  utils/
+└─ main.tsx
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## 🚀 Getting started
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+git clone https://github.com/LeoTolotti/app-cnpj-datahub.git
+cd app-cnpj-datahub
+pnpm install
 ```
+
+Create a `.env` file:
+
+```env
+VITE_BACKEND_URL=http://localhost:3000
+VITE_PREFIX=/api
+```
+
+```bash
+pnpm dev
+```
+
+---
+
+Built by [Leonardo Tolotti](https://www.linkedin.com/in/leonardotolotti).
