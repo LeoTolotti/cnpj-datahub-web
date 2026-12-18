@@ -36,7 +36,7 @@ jobs:
       - name: Build demo
         run: pnpm build:pages
 
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v4
         with:
           path: dist
 
