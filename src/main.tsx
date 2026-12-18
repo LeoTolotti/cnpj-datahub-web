@@ -8,7 +8,7 @@ import { isDemoMode } from './lib/demo';
 async function enableDemoApi() {
   if (!isDemoMode) return;
   const { worker } = await import('./mocks/browser');
-  await worker.start({ quiet: true });
+  await worker.start({ quiet: true, onUnhandledFrame: 'bypass' });
 }
 
 enableDemoApi().then(() => {

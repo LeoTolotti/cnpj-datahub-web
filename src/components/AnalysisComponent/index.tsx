@@ -14,14 +14,7 @@ import { EmpresasPorBairroChart } from './bairro';
 import { CapitalSocialChart } from './capital';
 import { IdadeEmpresasChart } from './idade';
 import { TotalChart } from './total';
-
-function extractCNPJs(csvText: string) {
-  const lines = csvText.split('\n');
-  return lines
-    .slice(1)
-    .map((line) => line.split(',')[0].replace(/\D/g, ''))
-    .filter((cnpj) => cnpj.length > 0);
-}
+import { extractCNPJs } from '@/utils/csv';
 
 export function AnalysisComponent() {
   const [data, setData] = useState<Job[]>([]);
