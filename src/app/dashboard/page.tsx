@@ -19,7 +19,14 @@ export default function DashboardPage() {
     'dashboard' | 'favorite' | 'history' | 'analise' | 'activityLog'
   >('dashboard');
 
-  // TODO AJUSTAR AQUI
+  const titles: Record<typeof current, string> = {
+    dashboard: 'Dashboard',
+    favorite: 'Favoritos',
+    history: 'Histórico',
+    analise: 'Análise',
+    activityLog: 'Atividades',
+  };
+
   const navMain = [
     {
       title: 'Dashboard',
@@ -59,7 +66,7 @@ export default function DashboardPage() {
     >
       <AppSidebar variant="inset" navMain={navMain} />
       <SidebarInset>
-        <SiteHeader />
+        <SiteHeader title={titles[current]} />
         <div className="flex flex-1 flex-col p-10">
           <div className="@container/main flex flex-1 flex-col gap-2">
             {current === 'dashboard' && (
