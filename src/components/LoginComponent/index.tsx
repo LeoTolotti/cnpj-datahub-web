@@ -9,6 +9,7 @@ import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { NameCompany } from '../NameCompany';
 import { pathRoutes } from '@/app/routes/paths';
+import { isDemoMode } from '@/lib/demo';
 import { PasswordField } from '../PasswordField';
 
 export function LoginForm({
@@ -54,6 +55,11 @@ export function LoginForm({
         </CardHeader>
         <CardContent>
           <form onSubmit={onFinish}>
+            {isDemoMode && (
+              <p className="mb-4 rounded bg-amber-50 p-3 text-sm text-amber-900">
+                Demo mode: sign in with any email and password.
+              </p>
+            )}
             <div className="flex flex-col gap-6">
               <div className="grid gap-3">
                 <Label htmlFor="email">Email</Label>

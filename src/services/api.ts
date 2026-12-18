@@ -3,16 +3,24 @@ import {
   setUserLocalStorage,
 } from '@/context/AuthProvider/util';
 import axios from 'axios';
+import { isDemoMode } from '@/lib/demo';
 
-const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
-const PREFIX = import.meta.env.VITE_PREFIX;
+function resolveBaseUrl() {
+  // Demo mode: requests are answered by the mock API in src/mocks
+  if (isDemoMode) return '/demo-api/';
 
-if (!BACKEND_URL || !PREFIX) {
-  throw new Error('ENV não está definida!');
+  const backendUrl = import.meta.env.VITE_BACKEND_URL;
+  const prefix = import.meta.env.VITE_PREFIX;
+  if (!backendUrl || !prefix) {
+    throw new Error(
+      'Set VITE_BACKEND_URL and VITE_PREFIX, or VITE_DEMO_MODE=true to use mock data',
+    );
+  }
+  return `${backendUrl}${prefix}`;
 }
 
 export const API = axios.create({
-  baseURL: `${BACKEND_URL}${PREFIX}`,
+  baseURL: resolveBaseUrl(),
 });
 
 API.interceptors.request.use(
