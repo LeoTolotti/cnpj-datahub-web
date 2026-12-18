@@ -74,6 +74,35 @@ Or point it to the API: copy `.env.example` to `.env`, set `VITE_BACKEND_URL` an
 
 GitHub Actions runs lint, typecheck, tests and the build on every push, and deploys the demo to GitHub Pages.
 
+## 🧠 Technical decisions
+
+- **shadcn/ui on Radix** for accessible components that live in the repo and can be adapted, instead of a closed component library.
+- **TanStack Table** for sorting, column visibility and cursor-based "load more" over large result sets.
+- **Demo mode with an in-memory axios adapter**: the same mock handlers serve the public demo and the tests. A service worker was tried first, but some browsers and webviews refuse to register one.
+- **Typed API layer** (`src/services`): every response the UI reads has a type, with no `any` left.
+
+## ⚠️ Known limitations
+
+- **The backend is private**: outside demo mode the app needs that API to run.
+- **Favorites and History tabs are placeholders.**
+- **The auth token is stored in `localStorage`**, which an XSS bug could read; an httpOnly cookie set by the API would be safer.
+- **One JavaScript bundle of about 1.3 MB**: no route-based code splitting yet.
+- **Analysis jobs are refreshed by hand** (refresh button), not polled or pushed.
+- **Tests cover the helpers, search and login**; the analysis charts and the company dialog are not covered yet.
+- **The interface is in Portuguese only.**
+
+## 🔮 Roadmap
+
+- Finish Favorites and History
+- Code-split routes and charts
+- Poll running analysis jobs and notify when they finish
+- Move the token to an httpOnly cookie
+- Tests for the analysis flow
+
+## 📄 License
+
+MIT. See [LICENSE](LICENSE).
+
 ---
 
 Built by [Leonardo Tolotti](https://www.linkedin.com/in/leonardotolotti).
