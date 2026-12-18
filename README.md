@@ -2,6 +2,7 @@
 
 Web dashboard to search and analyse Brazilian company data (**CNPJ**, the national business registry). Users filter companies by state, city and business activity (CNAE), open company details, and upload lists of CNPJs for batch analysis with charts.
 
+[![CI](https://github.com/LeoTolotti/cnpj-datahub-web/actions/workflows/ci.yml/badge.svg)](https://github.com/LeoTolotti/cnpj-datahub-web/actions/workflows/ci.yml)
 ![React](https://img.shields.io/badge/React_19-20232A?style=flat-square&logo=react&logoColor=61DAFB)
 ![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=flat-square&logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-646CFF?style=flat-square&logo=vite&logoColor=white)
@@ -9,6 +10,10 @@ Web dashboard to search and analyse Brazilian company data (**CNPJ**, the nation
 ![shadcn/ui](https://img.shields.io/badge/shadcn%2Fui-000000?style=flat-square&logo=shadcnui&logoColor=white)
 
 > This repository contains the **front-end**. The API it talks to lives in a separate private repository.
+
+### 🔗 [Live demo](https://leotolotti.github.io/cnpj-datahub-web/)
+
+The demo runs without the backend: a mock API answers in the browser with **fictional** companies. Sign in with any email and password.
 
 ## ✨ Features
 
@@ -28,6 +33,7 @@ Web dashboard to search and analyse Brazilian company data (**CNPJ**, the nation
 | UI | Tailwind CSS 4, shadcn/ui (Radix UI), Lucide and Tabler icons |
 | Data | TanStack Table, Recharts, Axios (JWT interceptor) |
 | Validation | Zod |
+| Testing | Vitest, Testing Library, MSW handlers |
 | UX | Sonner toasts, dnd-kit, next-themes |
 
 ## 🧱 Project structure
@@ -38,6 +44,7 @@ src/
 ├─ components/     # Feature components (Dashboard, Analysis, Activity…) and ui/ (shadcn)
 ├─ context/        # Auth provider
 ├─ services/       # Axios instance and API calls
+├─ mocks/          # Fictional data and mock API used by the demo mode and tests
 ├─ hooks/  lib/  utils/
 └─ main.tsx
 ```
@@ -45,21 +52,27 @@ src/
 ## 🚀 Getting started
 
 ```bash
-git clone https://github.com/LeoTolotti/app-cnpj-datahub.git
-cd app-cnpj-datahub
+git clone https://github.com/LeoTolotti/cnpj-datahub-web.git
+cd cnpj-datahub-web
 pnpm install
 ```
 
-Create a `.env` file:
-
-```env
-VITE_BACKEND_URL=http://localhost:3000
-VITE_PREFIX=/api
-```
+Run it without a backend, with fictional data:
 
 ```bash
-pnpm dev
+pnpm dev:demo
 ```
+
+Or point it to the API: copy `.env.example` to `.env`, set `VITE_BACKEND_URL` and `VITE_PREFIX`, then run `pnpm dev`.
+
+| Script | What it does |
+|---|---|
+| `pnpm dev` / `pnpm dev:demo` | Start with the real API / with the mock API |
+| `pnpm test` | Unit and component tests |
+| `pnpm lint` / `pnpm typecheck` | ESLint and TypeScript |
+| `pnpm build` / `pnpm build:demo` | Production build |
+
+GitHub Actions runs lint, typecheck, tests and the build on every push, and deploys the demo to GitHub Pages.
 
 ---
 
