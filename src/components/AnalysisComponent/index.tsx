@@ -25,7 +25,7 @@ function extractCNPJs(csvText: string) {
 
 export function AnalysisComponent() {
   const [data, setData] = useState<Job[]>([]);
-  const [jobData, setJobData] = useState<any>(null);
+  const [jobData, setJobData] = useState<Job | null>(null);
 
   useEffect(() => {
     loadActive();
@@ -49,9 +49,11 @@ export function AnalysisComponent() {
 
   async function SendFile(data: string[]) {
     try {
-      const result = await CnpjUpload({ cnpjs: data });
-      console.log(result);
-    } catch (error) {}
+      await CnpjUpload({ cnpjs: data });
+      toast.success(`${data.length} CNPJs enviados para análise`);
+    } catch {
+      toast.error('Erro ao enviar o arquivo');
+    }
   }
 
   async function loadActive() {
@@ -59,24 +61,23 @@ export function AnalysisComponent() {
       const result = await CnpjResult();
       if (!result) throw Error;
       setData(result);
-    } catch (error) {
+    } catch {
       toast.error('Erro na consulta de atividade');
     }
   }
   async function loadActiveById(id: string) {
-    console.log({ id });
     try {
       const result = await CnpjResultById(id);
       if (!result) throw Error;
       setJobData(result);
-    } catch (error) {
+    } catch {
       toast.error('Erro na consulta de atividade');
     }
   }
 
   return (
     <div className="flex flex-col gap-4">
-      {jobData ? (
+      {jobData?.results ? (
         <>
           <ArrowLeft onClick={() => setJobData(null)} />
           <TotalChart
@@ -91,8 +92,7 @@ export function AnalysisComponent() {
         </>
       ) : (
         <>
-          {' '}
-          <div className="w-full flex flex-row justify-between">
+              <div className="w-full flex flex-row justify-between">
             <Label htmlFor="file">Arquivo CNPJ</Label>
 
             <Tooltip>

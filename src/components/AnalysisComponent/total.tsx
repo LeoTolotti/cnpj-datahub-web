@@ -5,11 +5,12 @@ import {
   ChartLegendContent,
 } from '../ui/chart';
 
-export function TotalChart({ data }: { data: any }) {
-  //TODO
+type TotalChartProps = {
+  data: { count: number; total?: number };
+};
+
+export function TotalChart({ data }: TotalChartProps) {
   const { count, total = 100 } = data;
-  console.log({ count });
-  console.log({ total });
   const chartData = [
     { name: 'Selecionadas', value: count },
     { name: 'Restante', value: total - count },

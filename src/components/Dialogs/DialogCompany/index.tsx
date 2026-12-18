@@ -227,7 +227,7 @@ export function DialogCompany({ open, setOpen, data }: DialogCompanyProps) {
             <CardContent className="p-4">
               <h3 className="font-semibold mb-2">Sócios</h3>
               <ul className="space-y-2">
-                {company.empresa?.socios?.map((socio: any) => (
+                {company.empresa?.socios?.map((socio) => (
                   <li key={socio.id} className="border-b pb-2">
                     <p>
                       <strong>Nome:</strong> {socio.nomeSocio}

@@ -4,17 +4,13 @@ import { DashboardComponent } from '@/components/Dashboard';
 import { AppSidebar } from '@/components/LayoutDashboard/app-sidebar';
 import { SiteHeader } from '@/components/LayoutDashboard/site-header';
 import { SidebarInset, SidebarProvider } from '@/components/ui/sidebar';
-import type { Estabelecimento } from '@/services/types';
+import type { SearchCompanyResponse, SearchQuery } from '@/services/types';
 import { IconClock, IconDashboard, IconStar } from '@tabler/icons-react';
 import { useState } from 'react';
 
 export type DataEstabelecimento = {
-  search: Record<string, any>;
-  data: {
-    data: Estabelecimento[];
-    hasNextPage?: boolean;
-    nextCursor?: string;
-  };
+  search: SearchQuery;
+  data: SearchCompanyResponse;
 } | null;
 
 export default function DashboardPage() {

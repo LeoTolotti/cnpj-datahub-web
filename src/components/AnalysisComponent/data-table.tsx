@@ -34,7 +34,7 @@ export function DataTable({
   loadActiveById,
 }: {
   data: Job[];
-  loadActiveById: any; //TODO
+  loadActiveById: (id: string) => void;
 }) {
   const table = useReactTable({
     data: data,

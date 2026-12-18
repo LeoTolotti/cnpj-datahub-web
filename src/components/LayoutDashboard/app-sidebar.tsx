@@ -12,13 +12,13 @@ import {
   SidebarMenuItem,
 } from '@/components/ui/sidebar';
 import { TextSearch } from 'lucide-react';
-import { pathRoutes } from '@/app/routes';
+import { pathRoutes } from '@/app/routes/paths';
 
 type AppSidebarProps = React.ComponentProps<typeof Sidebar> & {
   navMain: {
     title: string;
     onClick: () => void;
-    icon?: React.ComponentType<any>;
+    icon?: React.ComponentType<{ className?: string }>;
   }[];
 };
 

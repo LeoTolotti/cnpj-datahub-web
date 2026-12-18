@@ -15,6 +15,7 @@ import { SelectState } from './selectState';
 import { SelectCnae } from './selectCnae';
 import { SearchCompany } from '@/services/utils';
 import type { DataTableProps } from '.';
+import type { SearchQuery } from '@/services/types';
 
 export function SearchForm({ setData }: DataTableProps) {
   const [loading, setLoading] = useState(false);
@@ -25,13 +26,14 @@ export function SearchForm({ setData }: DataTableProps) {
     setLoading(true);
 
     const formData = new FormData(e.currentTarget);
-    const query: Record<string, any> = {};
+    const query: SearchQuery = {};
 
     formData.forEach((value, key) => {
-      if (query[key]) {
-        query[key] = Array.isArray(query[key])
-          ? [...query[key], value.toString()]
-          : [query[key], value.toString()];
+      const current = query[key];
+      if (current) {
+        query[key] = Array.isArray(current)
+          ? [...current, value.toString()]
+          : [current, value.toString()];
       } else {
         query[key] = value.toString();
       }
@@ -42,7 +44,6 @@ export function SearchForm({ setData }: DataTableProps) {
         data: query,
       });
       setData({ search: query, data: response });
-      console.log('Resposta da API:', response);
     } catch (error) {
       setData(null);
       console.error('Erro ao buscar empresa:', error);

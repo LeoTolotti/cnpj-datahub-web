@@ -8,7 +8,7 @@ import { useAuth } from '@/context/AuthProvider/useAuth';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { NameCompany } from '../NameCompany';
-import { pathRoutes } from '@/app/routes';
+import { pathRoutes } from '@/app/routes/paths';
 import { PasswordField } from '../PasswordField';
 
 export function LoginForm({
@@ -32,7 +32,7 @@ export function LoginForm({
       setTimeout(() => {
         navigate(pathRoutes.home);
       }, 1000);
-    } catch (err) {
+    } catch {
       toast.error('Email ou senha incorreto');
       setLoading(false); // ⬅️ desativa o spinner
     }

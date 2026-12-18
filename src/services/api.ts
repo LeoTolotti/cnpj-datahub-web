@@ -1,5 +1,7 @@
-import { useAuth } from '@/context/AuthProvider/useAuth';
-import { getUserLocalStorage } from '@/context/AuthProvider/util';
+import {
+  getUserLocalStorage,
+  setUserLocalStorage,
+} from '@/context/AuthProvider/util';
 import axios from 'axios';
 
 const BACKEND_URL = import.meta.env.VITE_BACKEND_URL;
@@ -28,9 +30,10 @@ API.interceptors.request.use(
 API.interceptors.response.use(
   (response) => response, // se sucesso, apenas retorna
   (error) => {
+    // Hooks cannot run here (outside a component), so clear the stored
+    // session directly and send the user back to the login page
     if (error.response?.status === 401) {
-      const auth = useAuth();
-      auth.logout();
+      setUserLocalStorage(null);
       window.location.href = '/login';
     }
     return Promise.reject(error);

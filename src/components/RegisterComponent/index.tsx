@@ -6,7 +6,7 @@ import { Label } from '@/components/ui/label';
 import { useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { NameCompany } from '../NameCompany';
-import { pathRoutes } from '@/app/routes';
+import { pathRoutes } from '@/app/routes/paths';
 import { PasswordField } from '../PasswordField';
 import { useState } from 'react';
 import { RegisterRequest } from '@/services/register';
@@ -39,7 +39,7 @@ export function RegisterForm({
       setTimeout(() => {
         navigate(pathRoutes.login);
       }, 1000);
-    } catch (err) {
+    } catch {
       toast.error('Erro no registro');
       setLoading(false); // ⬅️ desativa o spinner
     }

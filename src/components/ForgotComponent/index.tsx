@@ -5,7 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
 import { NameCompany } from '../NameCompany';
-import { pathRoutes } from '@/app/routes';
+import { pathRoutes } from '@/app/routes/paths';
 import { useState } from 'react';
 import { ForgotRequest } from '@/services/forgot';
 
@@ -25,7 +25,7 @@ export function ForgotForm({
     try {
       await ForgotRequest(email);
       toast.success('Sucesso!');
-    } catch (err) {
+    } catch {
       toast.error('Erro no registro');
     } finally {
       setLoading(false);

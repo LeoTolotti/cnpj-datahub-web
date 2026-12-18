@@ -12,7 +12,6 @@ export function EmpresasPorBairroChart({
 }: {
   data: Record<string, number>;
 }) {
-  console.log(data);
   const chartData = Object.entries(data)
     .map(([bairro, total]) => ({ bairro, total }))
     .sort((a, b) => b.total - a.total) // ordena do maior para o menor

@@ -23,7 +23,7 @@ import {
 import { useAuth } from '@/context/AuthProvider/useAuth';
 import React, { useEffect } from 'react';
 import { getInitials } from '@/utils';
-import { pathRoutes } from '@/app/routes';
+import { pathRoutes } from '@/app/routes/paths';
 import { useNavigate } from 'react-router-dom';
 
 export function NavUser() {

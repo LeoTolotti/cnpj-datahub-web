@@ -1,4 +1,9 @@
 import { API } from './api';
+import type {
+  Job,
+  SearchCompanyPayload,
+  SearchCompanyResponse,
+} from './types';
 
 export async function SearchCity(query: string) {
   const res = await API.get(`city/${query}`);
@@ -15,8 +20,10 @@ export async function SearchCnaes(query: string[]) {
   return res.data;
 }
 
-export async function SearchCompany(payload: Record<string, any>) {
-  const res = await API.post(`company`, payload);
+export async function SearchCompany(
+  payload: SearchCompanyPayload,
+): Promise<SearchCompanyResponse> {
+  const res = await API.post<SearchCompanyResponse>(`company`, payload);
   return res.data;
 }
 
@@ -45,13 +52,13 @@ export async function CnpjUpload(payload: { cnpjs: string[] }) {
   return res.data;
 }
 
-export async function CnpjResult() {
-  const res = await API.get(`cnpjs/results`);
+export async function CnpjResult(): Promise<Job[]> {
+  const res = await API.get<Job[]>(`cnpjs/results`);
   return res.data;
 }
 
-export async function CnpjResultById(jobId: string) {
-  const res = await API.get(`cnpjs/results/${jobId}`);
+export async function CnpjResultById(jobId: string): Promise<Job> {
+  const res = await API.get<Job>(`cnpjs/results/${jobId}`);
   return res.data;
 }
 

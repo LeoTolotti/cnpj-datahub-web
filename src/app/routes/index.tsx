@@ -5,15 +5,8 @@ import LoginPage from '@/app/login/page';
 import RegisterPage from '@/app/register/page';
 import ForgotPage from '@/app/forgot/page';
 import ConfigurationPage from '../configuration/page';
+import { pathRoutes } from './paths';
 
-export const pathRoutes = {
-  about: '/about',
-  config: '/config',
-  home: '/',
-  login: '/login',
-  register: '/register',
-  forgotPassword: '/forgot-password',
-};
 
 const routes = {
   auth: [

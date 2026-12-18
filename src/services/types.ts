@@ -103,10 +103,33 @@ export type Cnae = {
   descricao: string;
 };
 
+export type JobResults = {
+  totalCnpj: number;
+  totalUploadCnpj: number;
+  bairros: Record<string, number>;
+  capitalSocial: Record<string, number>;
+  idadeEmpresas: Record<string, number>;
+};
+
 export type Job = {
   id: string;
   status: 'pending' | 'processing' | 'finished' | 'failed';
   createdAt: Date;
   finishedAt?: Date;
-  results?: any; // ou JsonValue se você importar de @prisma/client/runtime
+  results?: JobResults;
+};
+
+/** Form fields sent to the search; repeated fields become arrays. */
+export type SearchQuery = Record<string, string | string[]>;
+
+export type SearchCompanyPayload = {
+  data: SearchQuery;
+  cursorId?: string;
+  pageSize?: number;
+};
+
+export type SearchCompanyResponse = {
+  data: Estabelecimento[];
+  hasNextPage?: boolean;
+  nextCursor?: string;
 };

@@ -1,4 +1,18 @@
 import { SearchCompany } from '@/services/utils';
+import type { Estabelecimento } from '@/services/types';
+import type { DataEstabelecimento } from '@/app/dashboard/page';
+
+// Optional geocoding fields some API responses include
+type CompanyRow = Estabelecimento & {
+  geo?: {
+    cep?: string;
+    latitude?: number;
+    longitude?: number;
+    fonte?: string;
+    precisao?: string;
+    updatedAt?: string;
+  };
+};
 
 export function getInitials(fullName: string): string {
   return fullName
@@ -34,7 +48,7 @@ export function getDate() {
 }
 
 // Flatten específico para a sua estrutura
-function flattenCompanyRow(row: any) {
+function flattenCompanyRow(row: CompanyRow) {
   return {
     cnpj: row.cnpj,
     cnpjBasico: row.cnpjBasico,
@@ -83,7 +97,10 @@ function flattenCompanyRow(row: any) {
   };
 }
 
-export async function exportToCSV(data: any, fileName = `tabela.csv`) {
+export async function exportToCSV(
+  data: DataEstabelecimento,
+  fileName = `tabela.csv`,
+) {
   if (!data?.search) return;
   try {
     const response = await SearchCompany({
@@ -104,7 +121,7 @@ export async function exportToCSV(data: any, fileName = `tabela.csv`) {
 
     for (const row of flattenedRows) {
       const values = headers.map((h) => {
-        const val = row[h];
+        const val = row[h as keyof typeof row];
         if (val === null || val === undefined) return '""';
         return `"${String(val).replace(/"/g, '""')}"`; // escape aspas
       });

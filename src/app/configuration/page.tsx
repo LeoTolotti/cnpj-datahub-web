@@ -5,8 +5,9 @@ import {
   DownloadFiles,
   ImportFiles as ImportFilesService,
 } from '@/services/utils';
-import { pathRoutes } from '../routes';
+import { pathRoutes } from '../routes/paths';
 import { TextSearch } from 'lucide-react';
+import { toast } from 'sonner';
 
 export default function ConfigurationPage() {
   const [loading, setLoading] = useState(false);
@@ -14,10 +15,10 @@ export default function ConfigurationPage() {
   async function handleDownloadFiles() {
     setLoading(true);
     try {
-      const response = await DownloadFiles();
-      console.log('Arquivos baixados:', response);
-    } catch (error) {
-      console.error('Erro ao baixar arquivos:', error);
+      await DownloadFiles();
+      toast.success('Arquivos baixados');
+    } catch {
+      toast.error('Erro ao baixar arquivos');
     } finally {
       setLoading(false);
     }
@@ -26,10 +27,10 @@ export default function ConfigurationPage() {
   async function handleImportFiles(file?: string) {
     setLoading(true);
     try {
-      const response = await ImportFilesService(file);
-      console.log('Arquivos importados:', response);
-    } catch (error) {
-      console.error('Erro ao importar arquivos:', error);
+      await ImportFilesService(file);
+      toast.success('Arquivos importados');
+    } catch {
+      toast.error('Erro ao importar arquivos');
     } finally {
       setLoading(false);
     }
@@ -38,10 +39,10 @@ export default function ConfigurationPage() {
   async function clearTableDB() {
     setLoading(true);
     try {
-      const response = await ClearTable();
-      console.log('Tabela Limpa', response);
-    } catch (error) {
-      console.error('Erro ao LIMPAR TABELA:', error);
+      await ClearTable();
+      toast.success('Tabelas limpas');
+    } catch {
+      toast.error('Erro ao limpar as tabelas');
     } finally {
       setLoading(false);
     }

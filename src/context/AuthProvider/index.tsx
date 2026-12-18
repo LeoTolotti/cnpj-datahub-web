@@ -1,8 +1,7 @@
-import { createContext, useEffect, useState } from 'react';
-import type { IAuthProvider, IContext, IUser } from './type';
+import { useEffect, useState } from 'react';
+import type { IAuthProvider, IUser } from './type';
+import { AuthContext } from './context';
 import { getUserLocalStorage, LoginRequest, setUserLocalStorage } from './util';
-
-export const AuthContext = createContext<IContext>({} as IContext);
 
 export const AuthProvider = ({ children }: IAuthProvider) => {
   const [user, setUser] = useState<IUser | null>();

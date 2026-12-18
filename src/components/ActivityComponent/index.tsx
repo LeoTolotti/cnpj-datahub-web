@@ -17,7 +17,7 @@ export function ActivityComponent() {
       const result = await SearchActivityLogs();
       if (!result) throw Error;
       setData(result);
-    } catch (error) {
+    } catch {
       toast.error('Erro na consulta de atividade');
     }
   }

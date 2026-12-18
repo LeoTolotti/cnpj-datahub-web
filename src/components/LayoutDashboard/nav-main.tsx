@@ -12,7 +12,7 @@ export function NavMain({
   items: {
     title: string;
     onClick: () => void;
-    icon?: React.ComponentType<any>;
+    icon?: React.ComponentType<{ className?: string }>;
   }[];
 }) {
   return (
