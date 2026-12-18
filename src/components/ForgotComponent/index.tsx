@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -83,12 +84,12 @@ export function ForgotForm({
               </div>
               <div className="mt-4 text-center text-sm">
                 Ja tem conta?{' '}
-                <a
-                  href={pathRoutes.login}
+                <Link
+                  to={pathRoutes.login}
                   className="underline underline-offset-4"
                 >
                   Entrar
-                </a>
+                </Link>
               </div>
             </form>
           </CardContent>

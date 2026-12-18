@@ -13,7 +13,7 @@ function App() {
           Demo mode: all companies and numbers are fictional
         </div>
       )}
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <RoutesApp />
       </BrowserRouter>
       <Toaster />

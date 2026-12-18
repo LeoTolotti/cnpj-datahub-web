@@ -3,7 +3,7 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { NameCompany } from '../NameCompany';
 import { pathRoutes } from '@/app/routes/paths';
@@ -100,12 +100,12 @@ export function RegisterForm({
             </div>
             <div className="mt-4 text-center text-sm">
               Ja tem conta?{' '}
-              <a
-                href={pathRoutes.login}
+              <Link
+                to={pathRoutes.login}
                 className="underline underline-offset-4"
               >
                 Entrar
-              </a>
+              </Link>
             </div>
           </form>
         </CardContent>

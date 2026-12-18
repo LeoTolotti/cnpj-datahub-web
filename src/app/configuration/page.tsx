@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { Button } from '@/components/ui/button';
 import {
@@ -51,10 +52,10 @@ export default function ConfigurationPage() {
   return (
     <div className="flex flex-1 flex-col p-10">
       <div className="@container/main flex flex-1 flex-col gap-2">
-        <a href={pathRoutes.home}>
+        <Link to={pathRoutes.home}>
           <TextSearch className="!size-5" />
           <span className="text-base font-semibold">CNPJ Datahub</span>
-        </a>
+        </Link>
         <div className="w-2/6 flex flex-col  gap-2">
           <Button
             onClick={handleDownloadFiles}

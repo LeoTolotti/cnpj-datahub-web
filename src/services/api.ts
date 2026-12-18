@@ -7,7 +7,7 @@ import { isDemoMode } from '@/lib/demo';
 
 function resolveBaseUrl() {
   // Demo mode: requests are answered by the mock API in src/mocks
-  if (isDemoMode) return '/demo-api/';
+  if (isDemoMode) return `${import.meta.env.BASE_URL}demo-api/`;
 
   const backendUrl = import.meta.env.VITE_BACKEND_URL;
   const prefix = import.meta.env.VITE_PREFIX;
@@ -42,7 +42,7 @@ API.interceptors.response.use(
     // session directly and send the user back to the login page
     if (error.response?.status === 401) {
       setUserLocalStorage(null);
-      window.location.href = '/login';
+      window.location.href = `${import.meta.env.BASE_URL}login`;
     }
     return Promise.reject(error);
   },

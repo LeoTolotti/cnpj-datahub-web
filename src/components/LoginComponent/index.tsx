@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useAuth } from '@/context/AuthProvider/useAuth';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { toast } from 'sonner';
 import { NameCompany } from '../NameCompany';
 import { pathRoutes } from '@/app/routes/paths';
@@ -89,12 +89,12 @@ export function LoginForm({
             </div>
             <div className="mt-4 text-center text-sm">
               Não tem uma conta ainda?{' '}
-              <a
-                href={pathRoutes.register}
+              <Link
+                to={pathRoutes.register}
                 className="underline underline-offset-4"
               >
                 Registre-se
-              </a>
+              </Link>
             </div>
           </form>
         </CardContent>

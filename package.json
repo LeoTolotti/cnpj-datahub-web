@@ -12,7 +12,8 @@
     "dev:demo": "vite --mode demo",
     "build:demo": "tsc -b && vite build --mode demo",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "build:pages": "tsc -b && vite build --mode demo --base=/cnpj-datahub-web/ && cp dist/index.html dist/404.html"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

@@ -8,7 +8,12 @@ import { isDemoMode } from './lib/demo';
 async function enableDemoApi() {
   if (!isDemoMode) return;
   const { worker } = await import('./mocks/browser');
-  await worker.start({ quiet: true, onUnhandledFrame: 'bypass' });
+  await worker.start({
+    quiet: true,
+    onUnhandledFrame: 'bypass',
+    // Works under a sub-path too (GitHub Pages)
+    serviceWorker: { url: `${import.meta.env.BASE_URL}mockServiceWorker.js` },
+  });
 }
 
 enableDemoApi().then(() => {

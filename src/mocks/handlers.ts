@@ -2,7 +2,8 @@ import { delay, http, HttpResponse } from 'msw';
 import type { Estabelecimento, Job, SearchCompanyPayload } from '@/services/types';
 import { activityLogs, analyse, cities, cnaes, companies, jobs } from './data';
 
-export const DEMO_API = '/demo-api';
+// Matches /demo-api on any base path (local dev or GitHub Pages)
+export const DEMO_API = '*/demo-api';
 const PAGE_SIZE = 20;
 
 const asList = (value?: string | string[]) =>

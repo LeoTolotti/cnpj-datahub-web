@@ -1,3 +1,5 @@
+import { pathRoutes } from '@/app/routes/paths';
+import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
@@ -14,12 +16,12 @@ export function PasswordField({ forgot = false, confirm = false }) {
       <div className="flex items-center">
         <Label htmlFor={type}>{typeText}</Label>
         {forgot ? (
-          <a
-            href="/forgot-password"
+          <Link
+            to={pathRoutes.forgotPassword}
             className="ml-auto text-sm underline-offset-4 hover:underline"
           >
             Esqueci a senha?
-          </a>
+          </Link>
         ) : (
           ''
         )}
