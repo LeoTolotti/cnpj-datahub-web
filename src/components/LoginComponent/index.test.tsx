@@ -1,11 +1,10 @@
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
-import { describe, expect, it } from 'vitest';
-import { http, HttpResponse } from 'msw';
+import { describe, expect, it, vi } from 'vitest';
 import { AuthProvider } from '@/context/AuthProvider';
 import { getUserLocalStorage } from '@/context/AuthProvider/util';
-import { server } from '@/test/setup';
+import { API } from '@/services/api';
 import { LoginForm } from '.';
 
 function renderLogin() {
@@ -39,11 +38,7 @@ describe('LoginForm', () => {
   });
 
   it('keeps the user logged out when the API rejects the login', async () => {
-    server.use(
-      http.post('*/demo-api/login', () =>
-        HttpResponse.json({ error: 'Invalid' }, { status: 401 }),
-      ),
-    );
+    vi.spyOn(API, 'post').mockRejectedValueOnce(new Error('401'));
     renderLogin();
     await fillAndSubmit();
 

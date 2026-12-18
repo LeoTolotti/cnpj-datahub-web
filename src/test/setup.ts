@@ -1,19 +1,14 @@
 import '@testing-library/jest-dom/vitest';
 import { cleanup } from '@testing-library/react';
-import { afterAll, afterEach, beforeAll } from 'vitest';
-import { setupServer } from 'msw/node';
-import { handlers } from '@/mocks/handlers';
+import { afterEach, vi } from 'vitest';
 
-// Components talk to the same mock API used by the demo mode
-export const server = setupServer(...handlers);
-
-beforeAll(() => server.listen({ onUnhandledFrame: 'error' }));
+// Tests run in demo mode (see vitest.config.ts): API calls are answered by
+// the same in-memory mock handlers the demo uses
 afterEach(() => {
-  server.resetHandlers();
   cleanup();
   localStorage.clear();
+  vi.restoreAllMocks();
 });
-afterAll(() => server.close());
 
 // jsdom lacks these browser APIs used by Radix UI and Recharts
 class ResizeObserverStub {

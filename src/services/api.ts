@@ -4,6 +4,7 @@ import {
 } from '@/context/AuthProvider/util';
 import axios from 'axios';
 import { isDemoMode } from '@/lib/demo';
+import { demoAdapter } from '@/mocks/adapter';
 
 function resolveBaseUrl() {
   // Demo mode: requests are answered by the mock API in src/mocks
@@ -21,6 +22,8 @@ function resolveBaseUrl() {
 
 export const API = axios.create({
   baseURL: resolveBaseUrl(),
+  // Demo mode answers in memory with the mock handlers
+  adapter: isDemoMode ? demoAdapter : undefined,
 });
 
 API.interceptors.request.use(
